@@ -15,6 +15,8 @@ def leer_entero(mensaje: str, minimo: int, maximo: int) -> int:
             numero = int(input(mensaje))
         except ValueError:
             print("no puedes poner ni caracteres no numericos ni espacios vacios")
+    
+    return numero
 '''
 leer_texto:
 Lee una cadena limpiando espacios externos (.strip()) y pasándola a minúsculas (.lower()). 
