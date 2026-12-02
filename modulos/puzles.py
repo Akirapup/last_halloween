@@ -23,7 +23,21 @@ Compara dos cadenas numéricas de la misma longitud y retorna (aciertos_posicion
 
 
 def evaluar_codigo_caja_fuerte(intento: str, codigo_secreto: str) -> tuple:
-    pass
+    aciertos_posicion = 0
+    aciertos_fuera_posicion = 0
+    aciertos = (aciertos_posicion, aciertos_fuera_posicion)
+    indice = 0
+
+    for letra in intento:
+        if intento[indice] == codigo_secreto[indice]:
+            aciertos_posicion += 1
+            indice += 1
+
+    # TODO acabar la comprobacion en diferentes posiciones
+
+    aciertos = (aciertos_posicion, aciertos_fuera_posicion)
+
+    return aciertos
 
 
 """
@@ -58,4 +72,3 @@ Retorna True si la opción seleccionada (en minúsculas) está dentro de opcione
 
 def desactivar_mecanismo(opcion_elegida: str, opciones_seguras: list) -> bool:
     pass
-
