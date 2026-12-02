@@ -70,10 +70,21 @@ def crear_jugador(nombre: str, arquetipo: str = "detective") -> dict:
         jugador["cordura_max"] = 90
         jugador["inventario"] = ["linterna", "cuaderno"]
 
+    # TODO cuando estes con la funcion 'calcular_esado_mental, haz q se calcule al crear el jugador'
+
     return jugador
 
 def calcular_estado_mental(cordura: int, vida: int) -> str:
-    pass
+    estado_mental = "ESTABLE"
+
+    if cordura <= 0 or vida <= 0:
+        estado_mental = "CATATONICO"
+    elif estado_mental != "CATATONICO" and cordura < 35 or cordura < 50 and vida < 50:
+        estado_mental = "PARANOICO"
+    elif cordura < 70 or vida < 45:
+        estado_mental = "INQUIETO"
+
+    return estado_mental
 
 '''
 modificar_vida:
