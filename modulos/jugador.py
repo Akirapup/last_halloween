@@ -70,7 +70,7 @@ def crear_jugador(nombre: str, arquetipo: str = "detective") -> dict:
         jugador["cordura_max"] = 90
         jugador["inventario"] = ["linterna", "cuaderno"]
 
-    # TODO cuando estes con la funcion 'calcular_esado_mental, haz q se calcule al crear el jugador'
+    jugador["estado_mental"] = calcular_estado_mental(jugador["cordura"], jugador["vida"])
 
     return jugador
 
