@@ -118,7 +118,28 @@ Si cantidad < 0 (pérdida mental):
 '''
 
 def modificar_cordura(jugador: dict, cantidad: int, tiene_luz: bool = False) -> int:
-    pass
+    # TODO no se porq no supera los tests. arreglar
+    cordura_actual = jugador["cordura"]
+    cordura_maxima = jugador["cordura_max"]
+    cordura_modificada = cordura_actual
+    es_multiplo = False
+
+    if cantidad < 0 and tiene_luz == True:
+        int(cantidad / 2)
+    elif cantidad < 0 and es_multiplo:
+        cantidad - 4
+    
+    cordura_modificada = cordura_actual + cantidad
+
+    if cordura_modificada > cordura_maxima:
+        cordura_modificada = cordura_maxima
+    elif cordura_modificada < 0:
+        cordura_modificada = 0
+        jugador["estado_mental"] = "CATATONICO"
+    
+    cordura_actual = cordura_modificada
+    
+    return cordura_modificada
 
 '''
 agregar_item:
