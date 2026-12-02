@@ -184,7 +184,16 @@ Retorna True si el ítem (en minúsculas) se encuentra en el inventario.
 '''
 
 def tiene_item(jugador: dict, item: str) -> bool:
-    pass
+    item.lower()
+    tiene_item = False
+    inventario_jugador = jugador["inventario"]
+
+    if item in inventario_jugador:
+        tiene_item = True
+    else:
+        tiene_item = False
+    
+    return tiene_item
 
 '''
 usar_item:
