@@ -7,38 +7,6 @@ Bestiario:
     "dama_del_velo": Vida 95, Ataque [15, 25], Debilidad "bisturi", Huida 10%.
 """
 
-cuervo_sombrio = {
-    "nombre": "cuervo_sombrio",
-    "vida": 40,
-    "ataque": [6, 12],
-    "debilidad": "linterna",
-    "huida": 50,
-}
-
-espectro = {
-    "nombre": "espectro",
-    "vida": 55,
-    "ataque": [8, 16],
-    "debilidad": "vela_negra",
-    "huida": 35,
-}
-
-doctor_plaga = {
-    "nombre": "doctor_plaga",
-    "vida": 75,
-    "ataque": [12, 20],
-    "debilidad": "amuleto",
-    "huida": 20,
-}
-
-dama_del_velo = {
-    "nombre": "dama_del_velo",
-    "vida": 95,
-    "ataque": [15, 25],
-    "debilidad": "bisturi",
-    "huida": 10,
-}
-
 """
 crear_mostruo:
 Devuelve los datos de la criatura. Si no existe, genera "cuervo_sombrio".
@@ -57,9 +25,7 @@ Retorna (dano_total, es_critico).
 """
 
 
-def calcular_dano_jugador(
-    jugador: dict, monstruo: dict, dados_manuales: int = None
-) -> tuple:
+def calcular_dano_jugador(jugador: dict, monstruo: dict, dados_manuales: int = None) -> tuple:
     pass
 
 
@@ -85,14 +51,5 @@ Procesa un turno:
 """
 
 
-def resolver_turno_combate(
-    jugador: dict,
-    monstruo: dict,
-    accion: str,
-    objeto: str = "",
-    tirada_huida: int = None,
-    dano_jugador_manual: int = None,
-    dano_monstruo_manual: int = None,
-) -> dict:
+def resolver_turno_combate(jugador: dict, monstruo: dict, accion: str, objeto: str = "", tirada_huida: int = None, dano_jugador_manual: int = None, dano_monstruo_manual: int = None) -> dict:
     pass
-

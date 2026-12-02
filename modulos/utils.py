@@ -22,9 +22,7 @@ Si se proporciona opciones_validas (ej: ["norte", "sur"]), verifica que pertenez
 """
 
 
-def leer_texto(
-    mensaje: str, opciones_validas: list = None, permitir_vacio: bool = False
-) -> str:
+def leer_texto(mensaje: str, opciones_validas: list = None, permitir_vacio: bool = False) -> str:
     cadena = input(mensaje)
     cadena.strip()
     cadena.lower()
@@ -54,4 +52,3 @@ Determina si un evento con probabilidad porcentaje (0 a 100) ocurre.
 
 def comprobar_probabilidad(porcentaje: int, valor_azar: int = None) -> bool:
     pass
-
