@@ -118,7 +118,7 @@ Si cantidad < 0 (pérdida mental):
 '''
 
 def modificar_cordura(jugador: dict, cantidad: int, tiene_luz: bool = False) -> int:
-    # TODO no se porq no supera los tests. arreglar
+    # TODO no se porq no supera los tests. arreglar. tampoco calculo el multiplo de 3
     cordura_actual = jugador["cordura"]
     cordura_maxima = jugador["cordura_max"]
     cordura_modificada = cordura_actual
@@ -148,7 +148,17 @@ Si len(inventario) < limite, el ítem no está ya en la mochila y no es vacío, 
 '''
 
 def agregar_item(jugador: dict, item: str, limite: int = 4) -> bool:
-    pass
+    item.lower()
+    item_añadido = False
+    inventario_jugador = jugador["inventario"]
+
+    if len(inventario_jugador) < limite and item not in inventario_jugador and item != "":
+        inventario_jugador.append(item)
+        item_añadido = True
+    else:
+        item_añadido = False
+
+    return item_añadido
 
 '''
 eliminar_item:
