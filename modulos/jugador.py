@@ -1,0 +1,105 @@
+'''
+El personaje se representa con un diccionario de datos mutable con las claves:
+"nombre" (str), "arquetipo" (str), "vida" (int), "vida_max" (int), "cordura" (int), 
+"cordura_max" (int), "estado_mental" (str), "inventario" (list de str), "turno" (int), 
+"reliquias" (int), "habitacion_actual" (str).
+'''
+
+'''
+Arquetipos:
+
+    "detective": vida_max: 110, cordura_max: 90, inventario: ["linterna", "cuaderno"].
+    "ocultista": vida_max: 85, cordura_max: 120, inventario: ["amuleto", "vela_negra"].
+    "medico": vida_max: 100, cordura_max: 100, inventario: ["botiquin", "bisturi"].
+    (Cualquier otro arquetipo se inicializa como "detective").
+
+Estados Mentales (calcular_estado_mental(cordura: int, vida: int) -> str):
+
+    "CATATONICO": Si cordura <= 0 o vida <= 0.
+    "PARANOICO": Si no está catatónico y cordura < 35, o simultáneamente cordura < 50 y vida < 30.
+    "INQUIETO": Si no cumple lo anterior y cordura < 70 o vida < 45.
+    "ESTABLE": En cualquier otro caso.
+'''
+
+'''
+crear_jugador:
+Inicializa el diccionario con turno en 1, reliquias en 0, habitación en "vestibulo" y estado mental calculado.
+'''
+
+def crear_jugador(nombre: str, arquetipo: str = "detective") -> dict:
+    pass
+
+'''
+modificar_vida:
+Suma/resta vida acotando estrictamente en [0, vida_max]. Actualiza estado_mental y devuelve el nuevo valor.
+'''
+
+def modificar_vida(jugador: dict, cantidad: int) -> int:
+    pass
+
+'''
+modificar_cordura:
+Si cantidad < 0 (pérdida mental):
+
+    Si tiene_luz es True, la pérdida se reduce a la mitad entera truncada hacia cero (int(cantidad / 2)).
+    Si jugador["turno"] es múltiplo de 3 (la Hora Bruja), la pérdida se agrava con 4 puntos de daño psíquico adicionales.
+    Acota la cordura en [0, cordura_max], actualiza estado_mental y devuelve el nuevo valor.
+'''
+
+def modificar_cordura(jugador: dict, cantidad: int, tiene_luz: bool = False) -> int:
+    pass
+
+'''
+agregar_item:
+Limpia el nombre a minúsculas. 
+Si len(inventario) < limite, el ítem no está ya en la mochila y no es vacío, lo añade y retorna True; en caso contrario retorna False.
+'''
+
+def agregar_item(jugador: dict, item: str, limite: int = 4) -> bool:
+    pass
+
+'''
+eliminar_item:
+Retira el ítem si existe en la mochila y retorna True; si no está, retorna False.
+'''
+
+def eliminar_item(jugador: dict, item: str) -> bool:
+    pass
+
+'''
+tiene_item:
+Retorna True si el ítem (en minúsculas) se encuentra en el inventario.
+'''
+
+def tiene_item(jugador: dict, item: str) -> bool:
+    pass
+
+'''
+usar_item:
+Aplica el beneficio de consumibles y lo retira de la mochila:
+
+    "botiquin": +35 Vida.
+    "amuleto": +30 Cordura.
+    "vela_negra": +20 Cordura y +15 Vida.
+    "tonico": +20 Vida y +15 Cordura.
+    Si el objeto no está o no es consumible, devuelve un mensaje de error sin consumirlo.
+'''
+
+def usar_item(jugador: dict, item: str) -> str:
+    pass
+
+'''
+esta_vivo:
+Retorna True si y solo si vida > 0 y cordura > 0.
+'''
+
+def esta_vivo(jugador: dict) -> bool:
+    pass
+
+'''
+obtener_estado_formateado:
+Devuelve un panel textual multilínea listo para imprimir por consola con el estado y los objetos.
+'''
+
+def obtener_estado_formateado(jugador: dict) -> str:
+    pass

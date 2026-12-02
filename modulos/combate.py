@@ -1,0 +1,48 @@
+'''
+Bestiario:
+
+    "cuervo_sombrio": Vida 40, Ataque [6, 12], Debilidad "linterna", Huida 50%.
+    "espectro": Vida 55, Ataque [8, 16], Debilidad "vela_negra", Huida 35%.
+    "doctor_plaga": Vida 75, Ataque [12, 20], Debilidad "amuleto", Huida 20%.
+    "dama_del_velo": Vida 95, Ataque [15, 25], Debilidad "bisturi", Huida 10%.
+'''
+
+'''
+crear_mostruo:
+Devuelve los datos de la criatura. Si no existe, genera "cuervo_sombrio".
+'''
+
+def crear_monstruo(tipo: str) -> dict:
+    pass
+
+'''
+calcular_dano_jugador:
+Daño base: 2 dados de 6 caras (2 a 12). 
+Si el jugador porta la debilidad del monstruo en su inventario, suma +10 de daño crítico. 
+Retorna (dano_total, es_critico).
+'''
+
+def calcular_dano_jugador(jugador: dict, monstruo: dict, dados_manuales: int = None) -> tuple:
+    pass
+
+'''
+calcular_dano_mostruo:
+Genera un daño aleatorio entre ataque_min y ataque_max.
+'''
+
+def calcular_dano_monstruo(monstruo: dict, dado_manual: int = None) -> int:
+    pass
+
+'''
+resolver_turno:combate:
+Procesa un turno:
+
+    "huir": Evalúa la tirada contra probabilidad_huida. Si falla, el monstruo ataca.
+    "atacar": El jugador golpea. Si la vida del enemigo cae a 0 o menos, es derrotado y no contraataca. Si sobrevive, contrataca.
+    "calmarse": Recupera 15 de cordura; el monstruo ataca pero su daño se divide a la mitad entera (dano // 2).
+    "usar_item": Aplica el efecto del objeto; el monstruo contrataca normalmente.
+    Retorna un diccionario con: huida_exitosa, dano_monstruo_recibido, dano_jugador_recibido, cordura_cambio, monstruo_derrotado, mensaje.
+'''
+
+def resolver_turno_combate(jugador: dict, monstruo: dict, accion: str, objeto: str = "", tirada_huida: int = None, dano_jugador_manual: int = None, dano_monstruo_manual: int = None) -> dict:
+    pass

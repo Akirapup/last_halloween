@@ -1,0 +1,48 @@
+'''
+calcular_hora_reloj:
+En un reloj de 12 horas (marcado de 1 a 12, sin hora 0), calcula la hora tras sumar horas_a_sumar.
+Fórmula de base 1: ((hora_actual - 1 + horas_a_sumar) % 12) + 1.
+'''
+
+def calcular_hora_reloj(hora_actual: int, horas_a_sumar: int) -> int:
+    pass
+
+'''
+evaluar_codigo_caja_fuerte:
+Compara dos cadenas numéricas de la misma longitud y retorna (aciertos_posicion, aciertos_fuera_posicion).
+
+    aciertos_posicion: dígitos idénticos en la misma posición exacta.
+    aciertos_fuera_posicion: dígitos que aparecen en el código secreto pero en otra posición, sin duplicar conteos si hay dígitos repetidos.
+    Si las longitudes difieren, devuelve (0, 0).
+'''
+
+def evaluar_codigo_caja_fuerte(intento: str, codigo_secreto: str) -> tuple:
+    pass
+
+'''
+evaluar_proximidad_ritual:
+Compara dos números enteros de tres dígitos (100–999):
+
+    Coinciden: "EXACTO".
+    Diferencia ≤ 15 : "ARDIENDO_MAYOR" (si secreto > intento) o "ARDIENDO_MENOR" (si secreto < intento).
+    Diferencia > 15 : "FRIO_MAYOR" (si secreto > intento) o "FRIO_MENOR" (si secreto < intento).
+'''
+
+def evaluar_proximidad_ritual(codigo_secreto: int, intento: int) -> str:
+    pass
+
+'''
+verificar_palabra_clave:
+Comprueba si el intento coincide con la palabra solución ignorando mayúsculas y espacios externos.
+'''
+
+def verificar_palabra_clave(intento: str, solucion: str) -> bool:
+    pass
+
+'''
+desactivar_mecanismo:
+Retorna True si la opción seleccionada (en minúsculas) está dentro de opciones_seguras.
+'''
+
+def desactivar_mecanismo(opcion_elegida: str, opciones_seguras: list) -> bool:
+    pass
