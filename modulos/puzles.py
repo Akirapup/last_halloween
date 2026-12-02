@@ -85,7 +85,14 @@ Comprueba si el intento coincide con la palabra solución ignorando mayúsculas 
 
 
 def verificar_palabra_clave(intento: str, solucion: str) -> bool:
-    pass
+    coincide = False
+    intento = intento.lower()
+    intento = intento.strip()
+
+    if intento == solucion:
+        coincide = True
+
+    return coincide
 
 
 """
