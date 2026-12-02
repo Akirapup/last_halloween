@@ -51,7 +51,31 @@ Compara dos números enteros de tres dígitos (100–999):
 
 
 def evaluar_proximidad_ritual(codigo_secreto: int, intento: int) -> str:
-    pass
+    coincidencia = ""
+    diferencia = 0
+
+    if codigo_secreto < intento:
+        diferencia = intento - codigo_secreto
+
+    if intento < codigo_secreto:
+        diferencia = codigo_secreto - intento
+
+    if codigo_secreto == intento:
+        coincidencia = "EXACTO"
+
+    if diferencia <= 15 and codigo_secreto > intento:
+        coincidencia = "ARDIENDO_MAYOR"
+
+    if diferencia <= 15 and codigo_secreto < intento:
+        coincidencia = "ARDIENDO_MENOR"
+
+    if diferencia > 15 and codigo_secreto > intento:
+        coincidencia = "FRIO_MAYOR"
+
+    if diferencia > 15 and codigo_secreto < intento:
+        coincidencia = "FRIO_MENOR"
+
+    return coincidencia
 
 
 """
