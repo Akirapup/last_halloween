@@ -248,7 +248,14 @@ Retorna True si y solo si vida > 0 y cordura > 0.
 '''
 
 def esta_vivo(jugador: dict) -> bool:
-    pass
+    esta_vivo = True
+
+    if jugador["vida"] <= 0 or jugador["cordura"] <= 0:
+        esta_vivo = False
+    else:
+        esta_vivo = True
+
+    return esta_vivo
 
 '''
 obtener_estado_formateado:
