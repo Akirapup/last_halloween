@@ -166,7 +166,17 @@ Retira el ítem si existe en la mochila y retorna True; si no está, retorna Fal
 '''
 
 def eliminar_item(jugador: dict, item: str) -> bool:
-    pass
+    item.lower()
+    item_eliminado = False
+    inventario_jugador = jugador["inventario"]
+
+    if item in inventario_jugador:
+        inventario_jugador.remove(item)
+        item_eliminado = True
+    else:
+        item_eliminado = False
+
+    return item_eliminado
 
 '''
 tiene_item:
