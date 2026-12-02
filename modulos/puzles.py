@@ -102,4 +102,11 @@ Retorna True si la opción seleccionada (en minúsculas) está dentro de opcione
 
 
 def desactivar_mecanismo(opcion_elegida: str, opciones_seguras: list) -> bool:
-    pass
+    opcion_elegida = opcion_elegida.lower()
+    esta_dentro_opciones_seguras = False
+
+    for item in opciones_seguras:
+        if opcion_elegida == item:
+            esta_dentro_opciones_seguras = True
+
+    return esta_dentro_opciones_seguras
