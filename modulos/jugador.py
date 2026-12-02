@@ -207,8 +207,41 @@ Aplica el beneficio de consumibles y lo retira de la mochila:
 '''
 
 def usar_item(jugador: dict, item: str) -> str:
-    pass
+    # TODO la funcion deberia funcionar, almenos la parte de la vida ya q esa funcion si va, pero ns porq no suma la vida. aunque si q quita el item
+    item.lower()
+    inventario_jugador = jugador["inventario"]
+    beneficio_vida_botiquin = 35
+    beneficio_cordura_amuleto = 30
+    beneficio_vida_vela_negra = 15
+    beneficio_cordura_vela_negra = 20
+    beneficio_vida_tonico = 20
+    beneficio_cordura_tonico = 15
+    msg = "ningun item usado"
 
+    if item == "botiquin" and item in inventario_jugador:
+        modificar_vida(jugador, beneficio_vida_botiquin)
+        inventario_jugador.remove(item)
+    elif item == "botiquin" and item not in inventario_jugador:
+        msg = "no tienes botiquines :c"
+    elif item == "amuleto" and item in inventario_jugador:
+        modificar_cordura(jugador, beneficio_cordura_amuleto)
+        inventario_jugador.remove(item)
+    elif item == "amuleto" and item not in inventario_jugador:
+        msg = "no tienes amuletos D:"
+    elif item == "vela_negra" and item in inventario_jugador:
+        modificar_vida(jugador, beneficio_vida_vela_negra)
+        modificar_cordura(jugador, beneficio_cordura_vela_negra)
+        inventario_jugador.remove(item)
+    elif item == "vela_negra" and item not in inventario_jugador:
+        msg = "no te quedan mas velas negras :((("
+    elif item == "tonico" and item in inventario_jugador:
+        modificar_vida(jugador, beneficio_vida_tonico)
+        modificar_cordura(jugador, beneficio_cordura_tonico)
+        inventario_jugador.remove(item)
+    elif item == "tonico" and item not in inventario_jugador:
+        msg = "no te quedan mas tonicas :/"
+
+    return msg
 '''
 esta_vivo:
 Retorna True si y solo si vida > 0 y cordura > 0.
