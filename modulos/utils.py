@@ -6,8 +6,15 @@ Insiste en bucle hasta que el usuario introduzca un entero dentro de [minimo, ma
 '''
 
 def leer_entero(mensaje: str, minimo: int, maximo: int) -> int:
-    pass
+    # TODO En teoria deberia funcionar, aunque por alguna razon no pasa los tests. 
+    print("Tienes q introducir un numero entre:" , minimo, "y", maximo)
+    numero = 0
 
+    while numero not in (minimo, maximo):
+        try:
+            numero = int(input(mensaje))
+        except ValueError:
+            print("no puedes poner ni caracteres no numericos ni espacios vacios")
 '''
 leer_texto:
 Lee una cadena limpiando espacios externos (.strip()) y pasándola a minúsculas (.lower()). 
