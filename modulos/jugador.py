@@ -263,4 +263,7 @@ Devuelve un panel textual multilínea listo para imprimir por consola con el est
 '''
 
 def obtener_estado_formateado(jugador: dict) -> str:
-    pass
+    # TODO hacer q pase el test
+    estado = jugador["nombre"] + "\n" + jugador["arquetipo"] + "\n" + str(jugador["vida"]) + "\n" + str(jugador["cordura"]) + "\n" + jugador["estado_mental"] + "\n" + str(jugador["inventario"]) + "\n" + str(jugador["turno"]) + "\n" + str(jugador["reliquias"]) + "\n" + jugador["habitacion_actual"]
+
+    return estado
