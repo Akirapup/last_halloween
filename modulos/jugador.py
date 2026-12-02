@@ -92,7 +92,21 @@ Suma/resta vida acotando estrictamente en [0, vida_max]. Actualiza estado_mental
 '''
 
 def modificar_vida(jugador: dict, cantidad: int) -> int:
-    pass
+    vida_actual = jugador["vida"]
+    vida_maxima = jugador["vida_max"]
+    vida_modificada = vida_actual
+
+    vida_modificada = vida_actual + cantidad
+
+    if vida_modificada > vida_maxima:
+        vida_modificada = vida_maxima
+    elif vida_modificada < 0:
+        vida_modificada = 0
+        jugador["estado_mental"] = "CATATONICO"
+    
+    vida_actual = vida_modificada
+    
+    return vida_modificada
 
 '''
 modificar_cordura:
