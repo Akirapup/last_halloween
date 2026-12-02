@@ -27,6 +27,52 @@ Inicializa el diccionario con turno en 1, reliquias en 0, habitación en "vestib
 '''
 
 def crear_jugador(nombre: str, arquetipo: str = "detective") -> dict:
+    jugador = {
+        "nombre": nombre,
+        "arquetipo": "",
+        "vida": 0,
+        "vida_max": 0,
+        "cordura": 0,
+        "cordura_max": 0,
+        "estado_mental": "",
+        "inventario": [],
+        "turno": 1,
+        "reliquias": 0,
+        "habitacion_actual": "vestibulo"
+    }
+
+    if arquetipo == "detective":
+        jugador["arquetipo"] = arquetipo
+        jugador["vida"] = 110
+        jugador["vida_max"] = 110
+        jugador["cordura"] = 90
+        jugador["cordura_max"] = 90
+        jugador["inventario"] = ["linterna", "cuaderno"]
+    elif arquetipo == "ocultista":
+        jugador["arquetipo"] = arquetipo
+        jugador["vida"] = 85
+        jugador["vida_max"] = 85
+        jugador["cordura"] = 120
+        jugador["cordura_max"] = 120
+        jugador["inventario"] = ["amuleto", "vela_negra"]
+    elif arquetipo == "medico":
+        jugador["arquetipo"] = arquetipo
+        jugador["vida"] = 100
+        jugador["vida_max"] = 100
+        jugador["cordura"] = 100
+        jugador["cordura_max"] = 100
+        jugador["inventario"] = ["botiquin", "bisturi"]
+    else:
+        jugador["arquetipo"] = "detective"
+        jugador["vida"] = 110
+        jugador["vida_max"] = 110
+        jugador["cordura"] = 90
+        jugador["cordura_max"] = 90
+        jugador["inventario"] = ["linterna", "cuaderno"]
+
+    return jugador
+
+def calcular_estado_mental(cordura: int, vida: int) -> str:
     pass
 
 '''
