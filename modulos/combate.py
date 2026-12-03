@@ -1,3 +1,5 @@
+import random
+
 """
 Bestiario:
 
@@ -45,7 +47,26 @@ Retorna (dano_total, es_critico).
 
 
 def calcular_dano_jugador(jugador: dict, monstruo: dict, dados_manuales: int = None) -> tuple:
-    pass
+    dano_total = 2
+    es_critico = False
+    dano_hecho = (dano_total, es_critico)
+    dano_jugador_min = jugador["ataque"][0]
+    dano_jugador_max = jugador["ataque"][1]
+    inventario_jugador = jugador["invenario"]
+    debilidad_monstruo = monstruo["debilidad"]
+
+    dano = random.randrange(dano_jugador_min, dano_jugador_max)
+    dano_total = dano * dados_manuales
+
+    indice = 0
+
+    for item in inventario_jugador:
+        if inventario_jugador == debilidad_monstruo:
+            es_critico = True
+    
+    dano_hecho = (dano_total, es_critico)
+
+    return dano_hecho
 
 
 """
@@ -55,7 +76,12 @@ Genera un daño aleatorio entre ataque_min y ataque_max.
 
 
 def calcular_dano_monstruo(monstruo: dict, dado_manual: int = None) -> int:
-    pass
+    dano_monstruo_min = monstruo["ataque"][0]
+    dano_monstruo_max = monstruo["ataque"][1]
+
+    dano_monstruo = random.randint(dano_monstruo_min, dano_monstruo_max)
+
+    return dano_monstruo
 
 
 """
