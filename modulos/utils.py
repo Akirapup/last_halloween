@@ -9,20 +9,22 @@ Insiste en bucle hasta que el usuario introduzca un entero dentro de [minimo, ma
 
 
 def leer_entero(mensaje: str, minimo: int, maximo: int) -> int:
-    # TODO En teoria deberia funcionar, aunque por alguna razon no pasa los tests.
     print("Tienes q introducir un numero entre:", minimo, "y", maximo)
     numero = 0
     esta_en_rango = False
 
-    try:
-        numero = input(mensaje)
+    while esta_en_rango == False:
+        try:
+            num = input(mensaje)
+            num = int(num)
 
-        numero = int(numero)
+            if num in range(minimo, maximo):
+                esta_en_rango = True
+                numero = num
 
-        if numero < minimo or numero > maximo:
-            numero = input(mensaje)
-    except ValueError:
-        print("no puedes escribir eso")
+        except ValueError:
+            print("fuera de rango")
+            esta_en_rango = False
 
     return numero
 
