@@ -14,7 +14,26 @@ Devuelve los datos de la criatura. Si no existe, genera "cuervo_sombrio".
 
 
 def crear_monstruo(tipo: str) -> dict:
-    pass
+    bestiario = {
+        0:{"nombre": "cuervo_sombrio","vida":40, "ataque": [6,12], "debilidad": "linterna", "huida": 50},
+        1:{"nombre": "espectro","vida":55, "ataque": [8,16], "debilidad": "vela_negra", "huida": 35},
+        2:{"nombre": "doctor_plaga","vida":75, "ataque": [12,20], "debilidad": "amuleto", "huida": 35},
+        3:{"nombre": "dama_del_velo","vida":95, "ataque": [15,25], "debilidad": "bisturi", "huida": 10}
+    }
+
+    bestia_a_crear = {}
+
+    indice = 0
+    num_bestia = 0
+
+    for item in bestiario:
+        if tipo == bestiario[indice]["nombre"]:
+            num_bestia = indice
+        
+        bestia_a_crear = bestiario[num_bestia]
+        indice += 1
+
+    return bestia_a_crear
 
 
 """
