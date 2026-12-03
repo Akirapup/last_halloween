@@ -1,3 +1,5 @@
+import random
+
 """
 leer_entero:
 Solicita un número entero mostrando el rango permitido.
@@ -9,7 +11,18 @@ Insiste en bucle hasta que el usuario introduzca un entero dentro de [minimo, ma
 def leer_entero(mensaje: str, minimo: int, maximo: int) -> int:
     # TODO En teoria deberia funcionar, aunque por alguna razon no pasa los tests.
     print("Tienes q introducir un numero entre:", minimo, "y", maximo)
-    numero = input(int(mensaje))
+    numero = 0
+    esta_en_rango = False
+
+    try:
+        numero = input(mensaje)
+
+        numero = int(numero)
+
+        if numero < minimo or numero > maximo:
+            numero = input(mensaje)
+    except ValueError:
+        print("no puedes escribir eso")
 
     return numero
 
@@ -24,8 +37,14 @@ Si se proporciona opciones_validas (ej: ["norte", "sur"]), verifica que pertenez
 
 def leer_texto(mensaje: str, opciones_validas: list = None, permitir_vacio: bool = False) -> str:
     cadena = input(mensaje)
-    cadena.strip()
-    cadena.lower()
+
+    while permitir_vacio == False and mensaje == "":
+        print("tienes q escribir")
+        cadena()
+        cadena = "buscar"
+    
+    cadena = cadena.strip()
+    cadena = cadena.lower()
 
     return cadena
 
@@ -39,7 +58,20 @@ Simula el lanzamiento de dados devolviendo la suma total.
 
 
 def tirar_dados(caras: int = 6, cantidad: int = 1, valor_forzado: int = None) -> int:
-    pass
+    valor_dados = 0
+
+    if caras < 2:
+        caras = 2
+
+    if valor_forzado != None:
+        valor_dados = valor_forzado
+    elif cantidad <= 0:
+        valor_dados = 0
+    else:
+        dado = random.randint(1, caras)
+        valor_dados = dado * cantidad
+
+    return valor_dados
 
 
 """
@@ -51,4 +83,15 @@ Determina si un evento con probabilidad porcentaje (0 a 100) ocurre.
 
 
 def comprobar_probabilidad(porcentaje: int, valor_azar: int = None) -> bool:
-    pass
+    probabilidad = False
+
+    if porcentaje <= 0:
+        probabilidad = False
+    
+    if porcentaje >= 100:
+        probabilidad = True
+    
+    if valor_azar != None and valor_azar <= porcentaje:
+        probabilidad = True
+
+    return probabilidad
