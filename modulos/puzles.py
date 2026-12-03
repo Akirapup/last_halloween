@@ -32,8 +32,18 @@ def evaluar_codigo_caja_fuerte(intento: str, codigo_secreto: str) -> tuple:
         if intento[indice] == codigo_secreto[indice]:
             aciertos_posicion += 1
             indice += 1
+    
+    indice = 0
+    indice2 = 0
 
-    # TODO acabar la comprobacion en diferentes posiciones
+    for letra in intento:
+        if codigo_secreto[indice] == intento[indice]:
+            aciertos_fuera_posicion = aciertos_fuera_posicion
+        elif codigo_secreto[indice] == intento[indice2] and codigo_secreto[indice] != intento[indice]:
+            aciertos_fuera_posicion += 1
+            indice2 += 1
+        else:
+            indice += 1
 
     aciertos = (aciertos_posicion, aciertos_fuera_posicion)
 
