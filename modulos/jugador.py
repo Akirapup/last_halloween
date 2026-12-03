@@ -118,26 +118,20 @@ Si cantidad < 0 (pérdida mental):
 '''
 
 def modificar_cordura(jugador: dict, cantidad: int, tiene_luz: bool = False) -> int:
-    # TODO no se porq no supera los tests. arreglar. tampoco calculo el multiplo de 3
     cordura_actual = jugador["cordura"]
     cordura_maxima = jugador["cordura_max"]
-    cordura_modificada = cordura_actual
-    es_multiplo = False
+    multiplo_de_3 = False
 
-    if cantidad < 0 and tiene_luz == True:
-        int(cantidad / 2)
-    elif cantidad < 0 and es_multiplo:
-        cantidad - 4
+    if cantidad % 3 == 0:
+        multiplo_de_3 = True
+
+    if tiene_luz == True and cantidad < 0:
+        cantidad = int(cantidad / 2)
+
+    if multiplo_de_3 == True:
+        cantidad = cantidad - 4
     
     cordura_modificada = cordura_actual + cantidad
-
-    if cordura_modificada > cordura_maxima:
-        cordura_modificada = cordura_maxima
-    elif cordura_modificada < 0:
-        cordura_modificada = 0
-        jugador["estado_mental"] = "CATATONICO"
-    
-    cordura_actual = cordura_modificada
     
     return cordura_modificada
 
@@ -207,7 +201,6 @@ Aplica el beneficio de consumibles y lo retira de la mochila:
 '''
 
 def usar_item(jugador: dict, item: str) -> str:
-    # TODO la funcion deberia funcionar, almenos la parte de la vida ya q esa funcion si va, pero ns porq no suma la vida. aunque si q quita el item
     item.lower()
     inventario_jugador = jugador["inventario"]
     beneficio_vida_botiquin = 35
@@ -218,28 +211,35 @@ def usar_item(jugador: dict, item: str) -> str:
     beneficio_cordura_tonico = 15
     msg = "ningun item usado"
 
-    if item == "botiquin" and item in inventario_jugador:
-        modificar_vida(jugador, beneficio_vida_botiquin)
-        inventario_jugador.remove(item)
-    elif item == "botiquin" and item not in inventario_jugador:
-        msg = "no tienes botiquines :c"
-    elif item == "amuleto" and item in inventario_jugador:
-        modificar_cordura(jugador, beneficio_cordura_amuleto)
-        inventario_jugador.remove(item)
-    elif item == "amuleto" and item not in inventario_jugador:
-        msg = "no tienes amuletos D:"
-    elif item == "vela_negra" and item in inventario_jugador:
-        modificar_vida(jugador, beneficio_vida_vela_negra)
-        modificar_cordura(jugador, beneficio_cordura_vela_negra)
-        inventario_jugador.remove(item)
-    elif item == "vela_negra" and item not in inventario_jugador:
-        msg = "no te quedan mas velas negras :((("
-    elif item == "tonico" and item in inventario_jugador:
-        modificar_vida(jugador, beneficio_vida_tonico)
-        modificar_cordura(jugador, beneficio_cordura_tonico)
-        inventario_jugador.remove(item)
-    elif item == "tonico" and item not in inventario_jugador:
-        msg = "no te quedan mas tonicas :/"
+    if item == "botiquin" and tiene_item(jugador, item):
+        jugador["vida"] = modificar_vida(jugador, beneficio_vida_botiquin)
+        eliminar_item(jugador, item)
+        msg = "botiquin usado, te cura:", beneficio_vida_botiquin, "puntos de vida"
+    else:
+        msg = "no tienes ningun botiquin"
+
+    if item == "amuleto":
+        jugador["cordura"] = modificar_cordura(jugador, beneficio_cordura_amuleto)
+        eliminar_item(jugador, item)
+        msg = "amuleto usado, te cura:", beneficio_cordura_amuleto, "puntos de cordura"
+    else:
+        msg = "no tienes ningun amuleto"
+
+    if item == "vela_negra" and tiene_item(jugador, item):
+        jugador["vida"] = modificar_vida(jugador, beneficio_vida_vela_negra)
+        jugador["cordura"] = modificar_cordura(jugador, beneficio_cordura_vela_negra)
+        eliminar_item(jugador, item)
+        msg = "vela negra usada, te cura:", beneficio_vida_vela_negra, "puntos de vida y", beneficio_cordura_vela_negra, "puntos de cordura"
+    else:
+        msg = "no tienes ninguna vela negra"
+    
+    if item == "tonico" and tiene_item(jugador, item):
+        jugador["vida"] = modificar_vida(jugador, beneficio_vida_vela_negra)
+        jugador["cordura"] = modificar_cordura(jugador, beneficio_cordura_vela_negra)
+        eliminar_item(jugador, item)
+        msg = "tonico usado, te cura:", beneficio_vida_tonico, "puntos de vida y", beneficio_cordura_tonico, "puntos de cordura"
+    else:
+        msg = "no tienes ningun tonico"
 
     return msg
 '''
