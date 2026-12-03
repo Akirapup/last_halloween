@@ -38,15 +38,19 @@ Si se proporciona opciones_validas (ej: ["norte", "sur"]), verifica que pertenez
 
 
 def leer_texto(mensaje: str, opciones_validas: list = None, permitir_vacio: bool = False) -> str:
-    cadena = input(mensaje)
+    cadena = mensaje
+    try:
+        cadena = input("introduce: ")
+        cadena = cadena.strip()
+        cadena = cadena.lower()
 
-    while permitir_vacio == False and mensaje == "":
-        print("tienes q escribir")
-        cadena()
-        cadena = "buscar"
-    
-    cadena = cadena.strip()
-    cadena = cadena.lower()
+        if permitir_vacio == False and cadena == "":
+            cadena = "buscar"
+
+        if opciones_validas != None and cadena not in opciones_validas:
+            cadena = "esa opcion no esta en la lista"
+    except:
+        print("error, vuelve a escribir")
 
     return cadena
 
