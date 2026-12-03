@@ -1,11 +1,11 @@
-'''
+"""
 El personaje se representa con un diccionario de datos mutable con las claves:
-"nombre" (str), "arquetipo" (str), "vida" (int), "vida_max" (int), "cordura" (int), 
-"cordura_max" (int), "estado_mental" (str), "inventario" (list de str), "turno" (int), 
+"nombre" (str), "arquetipo" (str), "vida" (int), "vida_max" (int), "cordura" (int),
+"cordura_max" (int), "estado_mental" (str), "inventario" (list de str), "turno" (int),
 "reliquias" (int), "habitacion_actual" (str).
-'''
+"""
 
-'''
+"""
 Arquetipos:
 
     "detective": vida_max: 110, cordura_max: 90, inventario: ["linterna", "cuaderno"].
@@ -19,12 +19,13 @@ Estados Mentales (calcular_estado_mental(cordura: int, vida: int) -> str):
     "PARANOICO": Si no está catatónico y cordura < 35, o simultáneamente cordura < 50 y vida < 30.
     "INQUIETO": Si no cumple lo anterior y cordura < 70 o vida < 45.
     "ESTABLE": En cualquier otro caso.
-'''
+"""
 
-'''
+"""
 crear_jugador:
 Inicializa el diccionario con turno en 1, reliquias en 0, habitación en "vestibulo" y estado mental calculado.
-'''
+"""
+
 
 def crear_jugador(nombre: str, arquetipo: str = "detective") -> dict:
     jugador = {
@@ -38,8 +39,15 @@ def crear_jugador(nombre: str, arquetipo: str = "detective") -> dict:
         "inventario": [],
         "turno": 1,
         "reliquias": 0,
-        "habitacion_actual": "vestibulo"
+        "habitacion_actual": "vestibulo",
     }
+
+    arquetipo_jugador = jugador["arquetipo"]
+    vida_jugador = jugador["vida"]
+    vida_maxima_jugador = jugador["vida_max"]
+    cordura_jugador = jugador["cordura"]
+    cordura_maxima_jugador = jugador["cordura_max"]
+    inventario_jugador = jugador["inventario"]
 
     if arquetipo == "detective":
         jugador["arquetipo"] = arquetipo
@@ -70,7 +78,7 @@ def crear_jugador(nombre: str, arquetipo: str = "detective") -> dict:
         jugador["cordura_max"] = 90
         jugador["inventario"] = ["linterna", "cuaderno"]
 
-    jugador["estado_mental"] = calcular_estado_mental(jugador["cordura"], jugador["vida"])
+    jugador["estado_mental"] = calcular_estado_mental(cordura_jugador, vida_jugador)
 
     return jugador
 
@@ -86,10 +94,12 @@ def calcular_estado_mental(cordura: int, vida: int) -> str:
 
     return estado_mental
 
-'''
+
+"""
 modificar_vida:
 Suma/resta vida acotando estrictamente en [0, vida_max]. Actualiza estado_mental y devuelve el nuevo valor.
-'''
+"""
+
 
 def modificar_vida(jugador: dict, cantidad: int) -> int:
     vida_actual = jugador["vida"]
@@ -103,19 +113,21 @@ def modificar_vida(jugador: dict, cantidad: int) -> int:
     elif vida_modificada < 0:
         vida_modificada = 0
         jugador["estado_mental"] = "CATATONICO"
-    
+
     vida_actual = vida_modificada
-    
+
     return vida_modificada
 
-'''
+
+"""
 modificar_cordura:
 Si cantidad < 0 (pérdida mental):
 
     Si tiene_luz es True, la pérdida se reduce a la mitad entera truncada hacia cero (int(cantidad / 2)).
     Si jugador["turno"] es múltiplo de 3 (la Hora Bruja), la pérdida se agrava con 4 puntos de daño psíquico adicionales.
     Acota la cordura en [0, cordura_max], actualiza estado_mental y devuelve el nuevo valor.
-'''
+"""
+
 
 def modificar_cordura(jugador: dict, cantidad: int, tiene_luz: bool = False) -> int:
     cordura_actual = jugador["cordura"]
@@ -130,23 +142,25 @@ def modificar_cordura(jugador: dict, cantidad: int, tiene_luz: bool = False) -> 
 
     if multiplo_de_3 == True:
         cantidad = cantidad - 4
-    
+
     cordura_modificada = cordura_actual + cantidad
-    
+
     return cordura_modificada
 
-'''
+
+"""
 agregar_item:
 Limpia el nombre a minúsculas. 
 Si len(inventario) < limite, el ítem no está ya en la mochila y no es vacío, lo añade y retorna True; en caso contrario retorna False.
-'''
+"""
+
 
 def agregar_item(jugador: dict, item: str, limite: int = 4) -> bool:
     item.lower()
     item_añadido = False
     inventario_jugador = jugador["inventario"]
 
-    if len(inventario_jugador) < limite and item not in inventario_jugador and item != "":
+    if (len(inventario_jugador) < limite and item not in inventario_jugador and item != ""):
         inventario_jugador.append(item)
         item_añadido = True
     else:
@@ -154,10 +168,12 @@ def agregar_item(jugador: dict, item: str, limite: int = 4) -> bool:
 
     return item_añadido
 
-'''
+
+"""
 eliminar_item:
 Retira el ítem si existe en la mochila y retorna True; si no está, retorna False.
-'''
+"""
+
 
 def eliminar_item(jugador: dict, item: str) -> bool:
     item.lower()
@@ -172,10 +188,12 @@ def eliminar_item(jugador: dict, item: str) -> bool:
 
     return item_eliminado
 
-'''
+
+"""
 tiene_item:
 Retorna True si el ítem (en minúsculas) se encuentra en el inventario.
-'''
+"""
+
 
 def tiene_item(jugador: dict, item: str) -> bool:
     item.lower()
@@ -186,10 +204,11 @@ def tiene_item(jugador: dict, item: str) -> bool:
         tiene_item = True
     else:
         tiene_item = False
-    
+
     return tiene_item
 
-'''
+
+"""
 usar_item:
 Aplica el beneficio de consumibles y lo retira de la mochila:
 
@@ -198,7 +217,8 @@ Aplica el beneficio de consumibles y lo retira de la mochila:
     "vela_negra": +20 Cordura y +15 Vida.
     "tonico": +20 Vida y +15 Cordura.
     Si el objeto no está o no es consumible, devuelve un mensaje de error sin consumirlo.
-'''
+"""
+
 
 def usar_item(jugador: dict, item: str) -> str:
     item.lower()
@@ -229,23 +249,26 @@ def usar_item(jugador: dict, item: str) -> str:
         jugador["vida"] = modificar_vida(jugador, beneficio_vida_vela_negra)
         jugador["cordura"] = modificar_cordura(jugador, beneficio_cordura_vela_negra)
         eliminar_item(jugador, item)
-        msg = "vela negra usada, te cura:", beneficio_vida_vela_negra, "puntos de vida y", beneficio_cordura_vela_negra, "puntos de cordura"
+        msg = ("vela negra usada, te cura:", beneficio_vida_vela_negra, "puntos de vida y", beneficio_cordura_vela_negra, "puntos de cordura")
     else:
         msg = "no tienes ninguna vela negra"
-    
+
     if item == "tonico" and tiene_item(jugador, item):
         jugador["vida"] = modificar_vida(jugador, beneficio_vida_vela_negra)
         jugador["cordura"] = modificar_cordura(jugador, beneficio_cordura_vela_negra)
         eliminar_item(jugador, item)
-        msg = "tonico usado, te cura:", beneficio_vida_tonico, "puntos de vida y", beneficio_cordura_tonico, "puntos de cordura"
+        msg = ("tonico usado, te cura:",beneficio_vida_tonico,"puntos de vida y",beneficio_cordura_tonico,"puntos de cordura")
     else:
         msg = "no tienes ningun tonico"
 
     return msg
-'''
+
+
+"""
 esta_vivo:
 Retorna True si y solo si vida > 0 y cordura > 0.
-'''
+"""
+
 
 def esta_vivo(jugador: dict) -> bool:
     esta_vivo = True
@@ -257,13 +280,34 @@ def esta_vivo(jugador: dict) -> bool:
 
     return esta_vivo
 
-'''
+
+"""
 obtener_estado_formateado:
 Devuelve un panel textual multilínea listo para imprimir por consola con el estado y los objetos.
-'''
+"""
+
 
 def obtener_estado_formateado(jugador: dict) -> str:
     # TODO hacer q pase el test
-    estado = jugador["nombre"] + "\n" + jugador["arquetipo"] + "\n" + str(jugador["vida"]) + "\n" + str(jugador["cordura"]) + "\n" + jugador["estado_mental"] + "\n" + str(jugador["inventario"]) + "\n" + str(jugador["turno"]) + "\n" + str(jugador["reliquias"]) + "\n" + jugador["habitacion_actual"]
+    estado = (
+        jugador["nombre"]
+        + "\n"
+        + jugador["arquetipo"]
+        + "\n"
+        + str(jugador["vida"])
+        + "\n"
+        + str(jugador["cordura"])
+        + "\n"
+        + jugador["estado_mental"]
+        + "\n"
+        + str(jugador["inventario"])
+        + "\n"
+        + str(jugador["turno"])
+        + "\n"
+        + str(jugador["reliquias"])
+        + "\n"
+        + jugador["habitacion_actual"]
+    )
 
     return estado
+
