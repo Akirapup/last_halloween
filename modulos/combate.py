@@ -47,12 +47,12 @@ Retorna (dano_total, es_critico).
 
 
 def calcular_dano_jugador(jugador: dict, monstruo: dict, dados_manuales: int = None) -> tuple:
-    dano_total = 2
+    dano_total = 0
     es_critico = False
     dano_hecho = (dano_total, es_critico)
-    dano_jugador_min = jugador["ataque"][0]
-    dano_jugador_max = jugador["ataque"][1]
-    inventario_jugador = jugador["invenario"]
+    dano_jugador_min = 1
+    dano_jugador_max = 6
+    inventario_jugador = jugador["inventario"]
     debilidad_monstruo = monstruo["debilidad"]
 
     dado1 = random.randrange(dano_jugador_min, dano_jugador_max + 1)
@@ -64,15 +64,22 @@ def calcular_dano_jugador(jugador: dict, monstruo: dict, dados_manuales: int = N
     indice = 0
 
     for item in inventario_jugador:
-        if inventario_jugador == debilidad_monstruo:
+        if inventario_jugador[indice] == debilidad_monstruo:
             es_critico = True
+        indice += 1
+
+    if dados_manuales != None:
+        dano_total = dados_manuales
+    
+    if es_critico == True:
+        dano_total += 10
     
     dano_hecho = (dano_total, es_critico)
 
     return dano_hecho
 
 if __name__ == "__main__":
-    print(calcular_dano_jugador({"ataque": [1, 6], "invenario": ["linterna", "cuaderno"]}, crear_monstruo("cuervo_sombrio")))
+    print(calcular_dano_jugador())
 
 """
 calcular_dano_mostruo:
