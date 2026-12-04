@@ -79,7 +79,7 @@ def calcular_dano_monstruo(monstruo: dict, dado_manual: int = None) -> int:
     dano_monstruo_min = monstruo["ataque"][0]
     dano_monstruo_max = monstruo["ataque"][1]
 
-    dano_monstruo = random.randint(dano_monstruo_min, dano_monstruo_max)
+    dano_monstruo = random.randint(dano_monstruo_min - 1, dano_monstruo_max + 1)
 
     return dano_monstruo
 
