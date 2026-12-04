@@ -42,13 +42,6 @@ def crear_jugador(nombre: str, arquetipo: str = "detective") -> dict:
         "habitacion_actual": "vestibulo",
     }
 
-    arquetipo_jugador = jugador["arquetipo"]
-    vida_jugador = jugador["vida"]
-    vida_maxima_jugador = jugador["vida_max"]
-    cordura_jugador = jugador["cordura"]
-    cordura_maxima_jugador = jugador["cordura_max"]
-    inventario_jugador = jugador["inventario"]
-
     if arquetipo == "detective":
         jugador["arquetipo"] = arquetipo
         jugador["vida"] = 110
@@ -78,7 +71,7 @@ def crear_jugador(nombre: str, arquetipo: str = "detective") -> dict:
         jugador["cordura_max"] = 90
         jugador["inventario"] = ["linterna", "cuaderno"]
 
-    jugador["estado_mental"] = calcular_estado_mental(cordura_jugador, vida_jugador)
+    jugador["estado_mental"] = calcular_estado_mental(jugador["cordura"], jugador["vida"])
 
     return jugador
 
@@ -91,6 +84,8 @@ def calcular_estado_mental(cordura: int, vida: int) -> str:
         estado_mental = "PARANOICO"
     elif cordura < 70 or vida < 45:
         estado_mental = "INQUIETO"
+    else:
+        estado_mental = "ESTABLE"
 
     return estado_mental
 
@@ -117,6 +112,9 @@ def modificar_vida(jugador: dict, cantidad: int) -> int:
     vida_actual = vida_modificada
 
     return vida_modificada
+
+if __name__ == "__main__":
+    print(modificar_vida(crear_jugador("akira"), -20))
 
 
 """
@@ -146,6 +144,11 @@ def modificar_cordura(jugador: dict, cantidad: int, tiene_luz: bool = False) -> 
     cordura_modificada = cordura_actual + cantidad
 
     return cordura_modificada
+
+
+# aqui funciona pero por alguna razon en los test no??? :c
+if __name__ == "__main__":
+    print(modificar_cordura(crear_jugador("akira"), -20, True))
 
 
 """
@@ -289,34 +292,10 @@ Devuelve un panel textual multilínea listo para imprimir por consola con el est
 
 def obtener_estado_formateado(jugador: dict) -> str:
     # TODO hacer q pase el test
-    estado = (
-        "nombre del jugador: "
-        + jugador["nombre"]
-        + "\n"
-        + ", arquetipo: "
-        + jugador["arquetipo"]
-        + "\n"
-        + ", vida: "
-        + str(jugador["vida"])
-        + "\n"
-        + ", cordura: "
-        + str(jugador["cordura"])
-        + "\n"
-        + ", estado_mental"
-        + jugador["estado_mental"]
-        + "\n"
-        + ", items: "
-        + str(jugador["inventario"])
-        + "\n"
-        + ", turno: "
-        + str(jugador["turno"])
-        + "\n"
-        + ", reliquias: "
-        + str(jugador["reliquias"])
-        + "\n"
-        + ", habitacion actual: "
-        + jugador["habitacion_actual"]
-    )
+    estado = jugador["estado_mental"] + " " + str(jugador["inventario"])
 
     return estado
+
+if __name__ == "__main__":
+    print(obtener_estado_formateado(crear_jugador("akira")))
 
