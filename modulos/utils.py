@@ -45,7 +45,7 @@ def leer_texto(mensaje: str, opciones_validas: list = None, permitir_vacio: bool
         cadena = cadena.lower()
 
         if permitir_vacio == False and cadena == "":
-            cadena = "investigar"
+            cadena = "buscar"
 
         if opciones_validas != None and cadena not in opciones_validas:
             cadena = "esa opcion no esta en la lista"

@@ -56,9 +56,7 @@ def calcular_dano_jugador(jugador: dict, monstruo: dict, dados_manuales: int = N
     debilidad_monstruo = monstruo["debilidad"]
 
     dado1 = random.randrange(dano_jugador_min, dano_jugador_max + 1)
-    print(dado1)
     dado2 = random.randrange(dano_jugador_min, dano_jugador_max + 1)
-    print(dado2)
     dano_total = dado1 + dado2
 
     indice = 0
@@ -78,9 +76,6 @@ def calcular_dano_jugador(jugador: dict, monstruo: dict, dados_manuales: int = N
 
     return dano_hecho
 
-if __name__ == "__main__":
-    print(calcular_dano_jugador())
-
 """
 calcular_dano_mostruo:
 Genera un daño aleatorio entre ataque_min y ataque_max.
@@ -99,9 +94,6 @@ def calcular_dano_monstruo(monstruo: dict, dado_manual: int = None) -> int:
 
     return dano_monstruo
 
-if __name__ == "__main__":
-    print(calcular_dano_jugador)
-
 
 """
 resolver_turno:combate:
@@ -116,4 +108,26 @@ Procesa un turno:
 
 
 def resolver_turno_combate(jugador: dict, monstruo: dict, accion: str, objeto: str = "", tirada_huida: int = None, dano_jugador_manual: int = None, dano_monstruo_manual: int = None) -> dict:
-    pass
+    huida_exitosa = False
+    dano_monstruo_recibido = 0
+    dano_jugador_recibido = 0
+    cordura_cambio = 0
+    monstruo_derrotado = False
+    mensaje = ""
+
+    if accion == "huir":
+        if tirada_huida > monstruo["huida"]:
+            huida_exitosa = False
+            dano_jugador_recibido = calcular_dano_monstruo(monstruo)
+        elif tirada_huida < monstruo["huida"]:
+            huida_exitosa = True
+    elif accion == "atacar":
+        dano_monstruo_recibido = calcular_dano_jugador(jugador, monstruo)
+    elif accion == "calmarse":
+        pass
+    elif accion == "usar_item":
+        pass
+
+    turno_resuelto = (huida_exitosa, dano_monstruo_recibido, dano_jugador_recibido, cordura_cambio, monstruo_derrotado, mensaje)
+
+    return turno_resuelto
