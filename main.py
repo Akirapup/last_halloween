@@ -19,7 +19,6 @@ from modulos import utils
 from modulos import jugador as mod_jugador
 from modulos import narrativa
 
-
 def main():
     print("=" * 60)
     print("  🎃 EL ÚLTIMO HALLOWEEN: LA MANSIÓN DEL CUERVO (1924) 🎃  ")
