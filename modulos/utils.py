@@ -18,7 +18,7 @@ def leer_entero(mensaje: str, minimo: int, maximo: int) -> int:
             num = input(mensaje)
             num = int(num)
 
-            if num in range(minimo, maximo):
+            if num in range(minimo, maximo + 1):
                 esta_en_rango = True
                 numero = num
 
