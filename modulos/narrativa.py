@@ -3,6 +3,15 @@ Grafo de exploración con al menos 6 estancias: "vestibulo", "biblioteca", "boti
 Cada avance entre salas incrementa jugador["turno"] += 1.
 """
 
+HABITACIONES_CONECTADAS = {
+    "vestibulo": ["biblioteca", "botica", "capilla"],
+    "biblioteca": ["vestibulo", "sotano", "desvan_ritual"],
+    "botica": ["vestibulo", "sotano"],
+    "sotano": ["biblioteca", "botica", "capilla"],
+    "capilla": ["vestibulo", "sotano", "desvan_ritual"],
+    "desvan_ritual": ["biblioteca", "capilla"],
+}
+
 """
 Evalúa el desenlace y retorna (codigo_final, descripcion) según prioridad:
 
@@ -54,58 +63,44 @@ def determinar_final(jugador: dict, escapo_con_exito: bool, pacto_aceptado: bool
     return desenlace
 
 
-def escena_vestibulo(jugador: dict):
-    print(jugador["turno"])
-    jugador["habitacion_actual"] = "biblioteca"
-    print(jugador["habitacion_actual"])
-    msg = input("donde quieres ir?: ")
-
-    if msg == "sotano":
-        print("no puedes ir al sotano desde el vestibulo")
-        msg = input("donde quieres ir?: ")
-    elif msg == "desvan_ritual":
-        print("no puedes ir al sotano desde el vestibulo")
-        msg = input("donde quieres ir?: ")
-    elif msg == "biblioteca":
-        jugador["habitacion_actual"] = "biblioteca"
-        jugador["turno"] += 1
-    elif msg == "botica":
-        jugador["habitacion_actual"] = "botica"
-        jugador["turno"] += 1
+def escena_vestibulo(jugador: dict)-> str:
+    print("\nestas en el vestibulo. hace frio y parece abandonado")
+    return cambiar_escena(jugador, HABITACIONES_CONECTADAS["vestibulo"])
 
 
-def escena_biblioteca(jugador: dict):
-    msg = input("donde quieres ir?: ")
-    if msg == "sotano":
-        print("no puedes ir al sotano desde el vestibulo")
-        msg = input("donde quieres ir?: ")
-    elif msg == "desvan_ritual":
-        print("no puedes ir al sotano desde el vestibulo")
-        msg = input("donde quieres ir?: ")
-    elif msg == "biblioteca":
-        jugador["habitacion_actual"] = "biblioteca"
-        jugador["turno"] += 1
-    elif msg == "botica":
-        jugador["habitacion_actual"] = "botica"
-        jugador["turno"] += 1
+def escena_biblioteca(jugador: dict)-> str:
+    print("\nestas en la biblioteca. todos los libors estan polvorientos y llenos de telarañas")
+    return cambiar_escena(jugador, HABITACIONES_CONECTADAS["biblioteca"])
 
 
-def escena_botica(jugador: dict):
-    pass
+def escena_botica(jugador: dict)-> str:
+    print("\nEstás en el vestíbulo. El aire es frío y huele a cera apagada.")
+    return cambiar_escena(jugador, HABITACIONES_CONECTADAS["botica"])
 
 
-def escena_sotano(jugador: dict):
-    pass
+def escena_sotano(jugador: dict)-> str:
+    print("\nEstás en el vestíbulo. El aire es frío y huele a cera apagada.")
+    return cambiar_escena(jugador, HABITACIONES_CONECTADAS["sotano"])
 
 
-def escena_capilla(jugado: dict):
-    pass
+def escena_capilla(jugador: dict)-> str:
+    print("\nEstás en el vestíbulo. El aire es frío y huele a cera apagada.")
+    return cambiar_escena(jugador, HABITACIONES_CONECTADAS["capilla"])
 
 
-def escena_desvan_ritual(jugador: dict):
-    pass
+def escena_desvan_ritual(jugador: dict)-> str:
+    print("\nEstás en el vestíbulo. El aire es frío y huele a cera apagada.")
+    return cambiar_escena(jugador, HABITACIONES_CONECTADAS["desvan_ritual"])
 
 #funcion para cambiar de escena
-def cambiar_escena():
-    pass
+def cambiar_escena(jugador: dict, opciones_validas: list[str]) -> str:
+    while True:
+        destino = input("¿A dónde quieres ir?: ")
+        destino = destino.strip()
+        destino = destino.lower()
+        if destino in opciones_validas:
+            jugador["turno"] += 1
+            return destino
+        else:
+            print("no puedes ir ahí desde aquí o esa habitación no existe. vuelve a intentarlo")
 

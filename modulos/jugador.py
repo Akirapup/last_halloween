@@ -291,13 +291,10 @@ obtener_estado_formateado:
 Devuelve un panel textual multilínea listo para imprimir por consola con el estado y los objetos.
 """
 
-def obtener_items_inventario(jugador: dict) -> str:
-    return "\n" + "\n".join(f"- {item}" for item in jugador["inventario"])
-
 def obtener_estado_formateado(jugador: dict) -> str:
     # TODO hacer q pase el test
     #estado = jugador["estado_mental"] + "\n" + str(jugador["inventario"]) + "\n" + str(jugador["turno"]) + "\n" + str(jugador["vida"]) + "\n" + str(jugador["cordura"]) + "\n" + jugador["habitacion_actual"]
-    estado = jugador["estado_mental"] + "\n" + "inventario:" + obtener_items_inventario(jugador)
+    estado = jugador["estado_mental"] + "\n" + "inventario:" + "\n" + str(jugador["inventario"]) + "\n" + "turno: " + str(jugador["turno"])
 
     return estado
 
