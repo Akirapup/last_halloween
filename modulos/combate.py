@@ -55,8 +55,11 @@ def calcular_dano_jugador(jugador: dict, monstruo: dict, dados_manuales: int = N
     inventario_jugador = jugador["invenario"]
     debilidad_monstruo = monstruo["debilidad"]
 
-    dano = random.randrange(dano_jugador_min, dano_jugador_max)
-    dano_total = dano * dados_manuales
+    dado1 = random.randrange(dano_jugador_min, dano_jugador_max + 1)
+    print(dado1)
+    dado2 = random.randrange(dano_jugador_min, dano_jugador_max + 1)
+    print(dado2)
+    dano_total = dado1 + dado2
 
     indice = 0
 
@@ -68,6 +71,8 @@ def calcular_dano_jugador(jugador: dict, monstruo: dict, dados_manuales: int = N
 
     return dano_hecho
 
+if __name__ == "__main__":
+    print(calcular_dano_jugador({"ataque": [1, 6], "invenario": ["linterna", "cuaderno"]}, crear_monstruo("cuervo_sombrio")))
 
 """
 calcular_dano_mostruo:
@@ -78,10 +83,17 @@ Genera un daño aleatorio entre ataque_min y ataque_max.
 def calcular_dano_monstruo(monstruo: dict, dado_manual: int = None) -> int:
     dano_monstruo_min = monstruo["ataque"][0]
     dano_monstruo_max = monstruo["ataque"][1]
+    dano_monstruo = 0
 
-    dano_monstruo = random.randint(dano_monstruo_min - 1, dano_monstruo_max + 1)
+    if dado_manual != None:
+        dano_monstruo = dado_manual
+    else:
+        dano_monstruo = random.randint(dano_monstruo_min - 1, dano_monstruo_max + 1)
 
     return dano_monstruo
+
+if __name__ == "__main__":
+    print(calcular_dano_jugador)
 
 
 """

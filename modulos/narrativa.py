@@ -29,10 +29,10 @@ def determinar_final(jugador: dict, escapo_con_exito: bool, pacto_aceptado: bool
         descripcion = "moriste entre terrible sufrimiento"
     elif vida_jugador > 0 and cordura_jugador <= 0:
         codigo_final = "locura_eterna"
-        descripcion = "intentaste entender el lore de kingdom hearts, caiste en la locura :("
+        descripcion = "has caido en la locura"
     elif pacto_aceptado == True:
         codigo_final = "pacto_sombrio"
-        descripcion = "aceptaste el pacto sombrio, ahora te toca jugar al lol"
+        descripcion = "aceptaste el pacto sombrio"
     elif vida_jugador >= 50 and escapo_con_exito == True and reliquias >= 2 and cordura_jugador >= 50:
         codigo_final = "victoria_legendaria"
         descripcion = "has ganado de manera legendaria"
@@ -44,7 +44,10 @@ def determinar_final(jugador: dict, escapo_con_exito: bool, pacto_aceptado: bool
         descripcion = "has huido de forma cobarde 7-7"
     elif jugador["turno"] > 12 or escapo_con_exito == False:
         codigo_final = "atrapado_en_la_niebla"
-        descripcion = "quedaste atrapado en la niebla..."
+        descripcion = "quedaste atrapada en la niebla..."
+    else:
+        codigo_final = "sigue"
+        descripcion = "sigue"
 
     desenlace = (codigo_final, descripcion)
 
@@ -52,11 +55,39 @@ def determinar_final(jugador: dict, escapo_con_exito: bool, pacto_aceptado: bool
 
 
 def escena_vestibulo(jugador: dict):
-    return "se supobe q estas eb el vestibulo XD"
+    print(jugador["turno"])
+    jugador["habitacion_actual"] = "biblioteca"
+    print(jugador["habitacion_actual"])
+    msg = input("donde quieres ir?: ")
+
+    if msg == "sotano":
+        print("no puedes ir al sotano desde el vestibulo")
+        msg = input("donde quieres ir?: ")
+    elif msg == "desvan_ritual":
+        print("no puedes ir al sotano desde el vestibulo")
+        msg = input("donde quieres ir?: ")
+    elif msg == "biblioteca":
+        jugador["habitacion_actual"] = "biblioteca"
+        jugador["turno"] += 1
+    elif msg == "botica":
+        jugador["habitacion_actual"] = "botica"
+        jugador["turno"] += 1
 
 
 def escena_biblioteca(jugador: dict):
-    pass
+    msg = input("donde quieres ir?: ")
+    if msg == "sotano":
+        print("no puedes ir al sotano desde el vestibulo")
+        msg = input("donde quieres ir?: ")
+    elif msg == "desvan_ritual":
+        print("no puedes ir al sotano desde el vestibulo")
+        msg = input("donde quieres ir?: ")
+    elif msg == "biblioteca":
+        jugador["habitacion_actual"] = "biblioteca"
+        jugador["turno"] += 1
+    elif msg == "botica":
+        jugador["habitacion_actual"] = "botica"
+        jugador["turno"] += 1
 
 
 def escena_botica(jugador: dict):
@@ -72,5 +103,9 @@ def escena_capilla(jugado: dict):
 
 
 def escena_desvan_ritual(jugador: dict):
+    pass
+
+#funcion para cambiar de escena
+def cambiar_escena():
     pass
 
